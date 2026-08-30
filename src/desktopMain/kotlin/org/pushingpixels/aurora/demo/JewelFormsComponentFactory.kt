@@ -75,7 +75,7 @@ class JewelFormsComponentFactory : ComponentFactory {
             Text(
                 modifier = builderModifier,
                 text = text,
-                color = JewelTheme.checkboxStyle.colors.contentDisabled,
+                color = JewelTheme.globalColors.text.disabled,
                 style = JewelTheme.defaultTextStyle
             )
         }
