@@ -30,18 +30,30 @@
 
 package org.pushingpixels.aurora.demo
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.*
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.application
+import androidx.compose.ui.window.rememberWindowState
 import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.intui.standalone.theme.IntUiTheme
 import org.jetbrains.jewel.intui.standalone.theme.darkThemeDefinition
 import org.jetbrains.jewel.intui.standalone.theme.default
-import org.jetbrains.jewel.intui.standalone.theme.lightThemeDefinition
+import org.jetbrains.jewel.intui.window.decoratedWindow
+import org.jetbrains.jewel.intui.window.styling.dark
 import org.jetbrains.jewel.ui.ComponentStyling
+import org.jetbrains.jewel.ui.component.Text
+import org.jetbrains.jewel.window.DecoratedWindow
+import org.jetbrains.jewel.window.TitleBar
+import org.jetbrains.jewel.window.newFullscreenControls
+import org.jetbrains.jewel.window.styling.DecoratedWindowStyle
+import org.jetbrains.jewel.window.styling.TitleBarStyle
 import org.pushingpixels.aurora.layout.builder.ButtonStack
 import org.pushingpixels.aurora.layout.factories.Paddings
 
@@ -52,16 +64,25 @@ fun main() = application {
         size = DpSize(280.dp, 220.dp)
     )
 
-    Window(
-        title = "Jewel FormLayout Demo",
-        state = state,
-        onCloseRequest = ::exitApplication
-    ) {
-        IntUiTheme(
-            theme = JewelTheme.lightThemeDefinition(),
-            styling = ComponentStyling.default()) {
+    IntUiTheme(
+        theme = JewelTheme.darkThemeDefinition(),
+        styling = ComponentStyling.default().decoratedWindow(
+            titleBarStyle = TitleBarStyle.dark(),
+            windowStyle = DecoratedWindowStyle.dark()
+        )) {
+        DecoratedWindow(
+            title = "Jewel FormLayout Demo",
+            state = state,
+            onCloseRequest = ::exitApplication
+        ) {
+            TitleBar(Modifier.newFullscreenControls()) {
+                Text("Jewel FormLayout Demo")
+            }
             JewelFormCortex {
-                ButtonStack(modifier = Modifier.wrapContentSize(), padding = Paddings.Dialog) {
+                ButtonStack(
+                    modifier = Modifier.fillMaxSize().background(JewelTheme.globalColors.panelBackground),
+                    padding = Paddings.Dialog
+                ) {
                     button(text = "Start", action = { println("Start!") })
                     unrelatedGap()
                     button(text = "Pause", action = { println("Pause!") })

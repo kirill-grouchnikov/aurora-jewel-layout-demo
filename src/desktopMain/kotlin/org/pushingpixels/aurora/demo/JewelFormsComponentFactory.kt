@@ -37,11 +37,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.ui.Orientation
-import org.jetbrains.jewel.ui.component.ActionButton
 import org.jetbrains.jewel.ui.component.Divider
 import org.jetbrains.jewel.ui.component.Icon
+import org.jetbrains.jewel.ui.component.OutlinedButton
 import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.theme.checkboxStyle
 import org.pushingpixels.aurora.layout.ComponentLambda
 import org.pushingpixels.aurora.layout.Sizes
 import org.pushingpixels.aurora.layout.factories.ComponentFactory
@@ -60,7 +59,7 @@ class JewelFormsComponentFactory : ComponentFactory {
         isEnabled: Boolean
     ): ComponentLambda {
         return { builderModifier ->
-            ActionButton(modifier = builderModifier, onClick = action) {
+            OutlinedButton(modifier = builderModifier, onClick = action) {
                 if (icon != null) {
                     Icon(painter = icon, contentDescription = text, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))

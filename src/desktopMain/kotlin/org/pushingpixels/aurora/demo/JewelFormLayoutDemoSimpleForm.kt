@@ -30,22 +30,33 @@
 
 package org.pushingpixels.aurora.demo
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.*
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.application
+import androidx.compose.ui.window.rememberWindowState
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.intui.standalone.theme.IntUiTheme
+import org.jetbrains.jewel.intui.standalone.theme.darkThemeDefinition
 import org.jetbrains.jewel.intui.standalone.theme.default
-import org.jetbrains.jewel.intui.standalone.theme.lightThemeDefinition
+import org.jetbrains.jewel.intui.window.decoratedWindow
+import org.jetbrains.jewel.intui.window.styling.dark
 import org.jetbrains.jewel.ui.ComponentStyling
 import org.jetbrains.jewel.ui.component.OutlinedButton
 import org.jetbrains.jewel.ui.component.Text
 import org.jetbrains.jewel.ui.component.TextField
+import org.jetbrains.jewel.window.DecoratedWindow
+import org.jetbrains.jewel.window.TitleBar
+import org.jetbrains.jewel.window.newFullscreenControls
+import org.jetbrains.jewel.window.styling.DecoratedWindowStyle
+import org.jetbrains.jewel.window.styling.TitleBarStyle
 import org.pushingpixels.aurora.demo.resources.Res
 import org.pushingpixels.aurora.demo.resources.author
 import org.pushingpixels.aurora.demo.resources.price
@@ -60,17 +71,23 @@ fun main() = application {
         size = DpSize(300.dp, 160.dp)
     )
 
-    Window(
-        title = "Jewel FormLayout Demo",
-        state = state,
-        onCloseRequest = ::exitApplication
-    ) {
-        IntUiTheme(
-            theme = JewelTheme.lightThemeDefinition(),
-            styling = ComponentStyling.default()) {
+    IntUiTheme(
+        theme = JewelTheme.darkThemeDefinition(),
+        styling = ComponentStyling.default().decoratedWindow(
+            titleBarStyle = TitleBarStyle.dark(),
+            windowStyle = DecoratedWindowStyle.dark()
+        )) {
+        DecoratedWindow(
+            title = "Jewel FormLayout Demo",
+            state = state,
+            onCloseRequest = ::exitApplication
+        ) {
+            TitleBar(Modifier.newFullscreenControls()) {
+                Text("Jewel FormLayout Demo")
+            }
             JewelFormCortex {
                 DefaultForm(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().background(JewelTheme.globalColors.panelBackground),
                     padding = Paddings.Dlu4,
                     encodedColumnSpecs = "end:pref, 4dlu, 60dlu, @rgap, max(40dlu;default)",
                     encodedRowSpecs = "",

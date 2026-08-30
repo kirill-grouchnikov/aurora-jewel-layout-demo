@@ -19,3 +19,4 @@ compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", v
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
 
 jewel-intui = { module = "org.jetbrains.jewel:jewel-int-ui-standalone", version.ref = "jewel" }
+jewel-decwindow = { module = "org.jetbrains.jewel:jewel-decorated-window", version.ref = "jewel" }

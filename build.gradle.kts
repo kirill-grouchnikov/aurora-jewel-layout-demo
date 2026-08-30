@@ -55,6 +55,7 @@ kotlin {
                 api(libs.compose.foundation)
                 api(libs.aurora.layout)
                 api(libs.jewel.intui)
+                api(libs.jewel.decwindow)
             }
         }
     }
