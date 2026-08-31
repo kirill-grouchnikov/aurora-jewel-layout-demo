@@ -94,37 +94,28 @@ fun main() = application {
                 ) {
                     append(
                         text = stringResource(Res.string.title),
-                        component = { builderModifier ->
-                            TextField(
-                                modifier = builderModifier,
-                                state = rememberTextFieldState(),
-                            )
+                        component = {
+                            TextField(state = rememberTextFieldState())
                         },
                         columnSpan = 3
                     )
 
                     append(
                         text = stringResource(Res.string.price),
-                        component = { builderModifier ->
-                            TextField(
-                                modifier = builderModifier,
-                                state = rememberTextFieldState(),
-                            )
+                        component = {
+                            TextField(state = rememberTextFieldState())
                         })
 
                     nextLine()
 
                     append(
                         text = stringResource(Res.string.author),
-                        component = { builderModifier ->
-                            TextField(
-                                modifier = builderModifier,
-                                state = rememberTextFieldState(),
-                            )
+                        component = {
+                            TextField(state = rememberTextFieldState())
                         })
 
-                    append(component = { builderModifier ->
-                        OutlinedButton(modifier = builderModifier, onClick = { println("Go!") }) {
+                    append(component = {
+                        OutlinedButton(onClick = { println("Go!") }) {
                             Text(text = "...", style = JewelTheme.defaultTextStyle)
                         }
                     })

@@ -47,9 +47,7 @@ import org.pushingpixels.aurora.layout.factories.ComponentFactory
 
 class JewelFormsComponentFactory : ComponentFactory {
     override fun createLabel(text: String): ComponentLambda {
-        return { builderModifier ->
-            Text(modifier = builderModifier, text = text, style = JewelTheme.defaultTextStyle)
-        }
+        return { Text(text = text, style = JewelTheme.defaultTextStyle) }
     }
 
     override fun createButton(
@@ -58,8 +56,8 @@ class JewelFormsComponentFactory : ComponentFactory {
         action: () -> Unit,
         isEnabled: Boolean
     ): ComponentLambda {
-        return { builderModifier ->
-            OutlinedButton(modifier = builderModifier, onClick = action) {
+        return {
+            OutlinedButton(onClick = action) {
                 if (icon != null) {
                     Icon(painter = icon, contentDescription = text, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
@@ -70,9 +68,8 @@ class JewelFormsComponentFactory : ComponentFactory {
     }
 
     override fun createReadOnlyLabel(text: String): ComponentLambda {
-        return { builderModifier ->
+        return {
             Text(
-                modifier = builderModifier,
                 text = text,
                 color = JewelTheme.globalColors.text.disabled,
                 style = JewelTheme.defaultTextStyle
@@ -81,9 +78,8 @@ class JewelFormsComponentFactory : ComponentFactory {
     }
 
     override fun createTitle(text: String): ComponentLambda {
-        return { builderModifier ->
+        return {
             Text(
-                modifier = builderModifier,
                 text = text,
                 style = JewelTheme.defaultTextStyle.copy(fontWeight = FontWeight.Bold)
             )
@@ -91,9 +87,8 @@ class JewelFormsComponentFactory : ComponentFactory {
     }
 
     override fun createHeaderLabel(text: String): ComponentLambda {
-        return { builderModifier ->
+        return {
             Text(
-                modifier = builderModifier,
                 text = text,
                 style = JewelTheme.defaultTextStyle.copy(fontWeight = FontWeight.Bold)
             )
@@ -101,10 +96,10 @@ class JewelFormsComponentFactory : ComponentFactory {
     }
 
     override fun createSeparator(text: String, arrangement: Arrangement.Horizontal): ComponentLambda {
-        return { builderModifier ->
+        return {
             when (arrangement) {
                 Arrangement.Start ->
-                    Row(modifier = builderModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             modifier = Modifier,
                             text = text,
@@ -120,7 +115,7 @@ class JewelFormsComponentFactory : ComponentFactory {
                     }
 
                 Arrangement.End ->
-                    Row(modifier = builderModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Divider(
                             orientation = Orientation.Horizontal,
                             modifier = Modifier.weight(1.0f, fill = true).padding(top = 2.dp)
@@ -136,7 +131,7 @@ class JewelFormsComponentFactory : ComponentFactory {
                     }
 
                 Arrangement.Center ->
-                    Row(modifier = builderModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Divider(
                             orientation = Orientation.Horizontal,
                             modifier = Modifier.weight(1.0f, fill = true).padding(top = 2.dp)
