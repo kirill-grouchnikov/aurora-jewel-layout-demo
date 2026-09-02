@@ -13,5 +13,5 @@ The overall structure of the integration needs the following pieces:
 enhancements under JetBrains Runtime (JBR)
 * `JewelFormCortex` wrapping your `FormLayout` based UI content
 
-<img src="https://raw.githubusercontent.com/kirill-grouchnikov/aurora-jewel-layout-demo/main/docs/images/theming/skins/sample1.png" border=0>
-<img src="https://raw.githubusercontent.com/kirill-grouchnikov/aurora-jewel-layout-demo/main/docs/images/theming/skins/sample2.png" border=0>
+<img src="https://raw.githubusercontent.com/kirill-grouchnikov/aurora-jewel-layout-demo/main/docs/images/sample1.png" border=0>
+<img src="https://raw.githubusercontent.com/kirill-grouchnikov/aurora-jewel-layout-demo/main/docs/images/sample2.png" border=0>
