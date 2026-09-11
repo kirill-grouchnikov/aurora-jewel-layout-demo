@@ -1,9 +1,8 @@
 [versions]
 kotlin = "2.4.0"
 compose = "1.12.0"
-compose-material3 = "1.12.0-alpha03"
 aurora = "3.0-SNAPSHOT"
-jewel="0.39.1-262.9437.29"
+jewel="0.40.0-262.10315.125"
 
 [plugins]
 jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose" }
