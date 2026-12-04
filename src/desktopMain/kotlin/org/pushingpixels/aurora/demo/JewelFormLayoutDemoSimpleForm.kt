@@ -61,7 +61,7 @@ import org.pushingpixels.aurora.demo.resources.Res
 import org.pushingpixels.aurora.demo.resources.author
 import org.pushingpixels.aurora.demo.resources.price
 import org.pushingpixels.aurora.demo.resources.title
-import org.pushingpixels.aurora.layout.builder.DefaultForm
+import org.pushingpixels.aurora.layout.dsl.DefaultForm
 import org.pushingpixels.aurora.layout.factories.Paddings
 
 fun main() = application {

@@ -54,7 +54,7 @@ import org.jetbrains.jewel.window.TitleBar
 import org.jetbrains.jewel.window.newFullscreenControls
 import org.jetbrains.jewel.window.styling.DecoratedWindowStyle
 import org.jetbrains.jewel.window.styling.TitleBarStyle
-import org.pushingpixels.aurora.layout.builder.ButtonStack
+import org.pushingpixels.aurora.layout.dsl.ButtonStack
 import org.pushingpixels.aurora.layout.factories.Paddings
 
 fun main() = application {
